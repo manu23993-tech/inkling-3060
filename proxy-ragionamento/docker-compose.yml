@@ -1,0 +1,15 @@
+# Un secondo "ingresso" a llama-server con ragionamento ridotto, per le richieste che devono essere rapide.
+services:
+  llama-veloce:
+    image: python:3.12-slim
+    container_name: llama-veloce
+    network_mode: host
+    restart: unless-stopped
+    command: ["python", "-u", "/app/proxy.py"]
+    volumes: ["./proxy.py:/app/proxy.py:ro"]
+    environment:
+      - UP_HOST=127.0.0.1
+      - UP_PORT=8080
+      - LISTEN=${LAN_IP}
+      - PORT=8092        # controlla che sia libera:  ss -ltnp | grep :8092
+      - EFFORT=low

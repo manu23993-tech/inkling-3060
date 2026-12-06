@@ -1,0 +1,5 @@
+.env
+*.gguf
+models/
+*.bak*
+__pycache__/
